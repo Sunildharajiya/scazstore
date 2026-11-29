@@ -78,7 +78,20 @@ const userSchema = new mongoose.Schema({
       trim: true,
       // Generic regex matching standard global postcodes/pincodes (alphanumeric, spaces, hyphens, 3-10 chars)
       match: [/^[a-zA-Z0-9\s-]{3,10}$/, 'Please provide a valid pincode or postcode.']
-    }
+    },
+    carts: [
+  {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Cart",
+  },
+],
+
+bills: [
+  {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Bill",
+  },
+],
   },
   refreshTokenHash: {
   type: String,

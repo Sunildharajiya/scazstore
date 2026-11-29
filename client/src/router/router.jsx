@@ -22,6 +22,7 @@ import {
   OffersPage,
   CategoryPage,
   ProfilePage,
+  EditProfilePage
 } from "./lazyPages.jsx";
 
 // Wrap route-level lazy components in one consistent loading boundary.
@@ -44,6 +45,7 @@ export const router = createBrowserRouter([
       { path: "login", element: withLoader(LoginPage) },
       { path: "signup", element: withLoader(SignupPage) },
       { path: "account", element: withLoader(ProfilePage) },
+      { path: "profile/edit" , element: withLoader(EditProfilePage)},
 
       { path: "about", element: withLoader(AboutPage) },
       { path: "contact", element: withLoader(ContactPage) },

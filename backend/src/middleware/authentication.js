@@ -75,6 +75,8 @@ export const authenticate = (req, res, next) => {
       });
     }
 
+
+    
     // --------------------------------------------------
     // 4. Attach authenticated user information
     // --------------------------------------------------
@@ -86,7 +88,7 @@ export const authenticate = (req, res, next) => {
       role: decoded.role,
       userName: decoded.userName
     };
-
+    
     // --------------------------------------------------
     // 5. Allow request to continue
     // --------------------------------------------------

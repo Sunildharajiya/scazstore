@@ -183,7 +183,7 @@ const ProfilePage = () => {
 
             <InfoItem label="First Name" value={user.firstName} />
 
-            <InfoItem label="Last Name" value={user.lastName} />
+            <InfoItem label="Last Name" value={user.LastName} />
 
             <InfoItem label="Username" value={user.userName} />
 
@@ -204,7 +204,7 @@ const ProfilePage = () => {
             <div className="sm:col-span-2">
               <InfoItem
                 label="Delivery Address"
-                value={user.deliveryAddress?.fullAddress}
+                value={user.deliveryAddress?.fullAddress }
               />
             </div>
           </div>

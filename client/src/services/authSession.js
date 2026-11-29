@@ -1,3 +1,4 @@
+// authSession.js
 
 let accessToken = null;
 
@@ -10,3 +11,4 @@ export const getAccessToken = () => accessToken;
 export const clearAccessToken = () => {
   accessToken = null;
 };
+

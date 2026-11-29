@@ -1,15 +1,57 @@
-import { getAccessToken } from "./authSession.js";
+
+import {
+  getAccessToken,
+  setAccessToken,
+  clearAccessToken,
+} from "./authSession.js";
 
 const API_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
-const request = async (endpoint, options = {}) => {
-  let response;
 
-  try {
+let refreshPromise = null;
+
+// Request a new access token using the HttpOnly refresh cookie.
+const refreshAccessToken = async () => {
+  // Prevent multiple simultaneous refresh requests.
+  if (!refreshPromise) {
+    refreshPromise = (async () => {
+      try {
+        const response = await fetch(
+          `${API_URL}/users/newAxcToken`,
+          {
+            method: "POST",
+            credentials: "include",
+          }
+        );
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok || !data.success || !data.token) {
+          clearAccessToken();
+          return false;
+        }
+
+        setAccessToken(data.token);
+        return true;
+      } catch (error) {
+        clearAccessToken();
+        return false;
+      } finally {
+        refreshPromise = null;
+      }
+    })();
+  }
+
+  return refreshPromise;
+};
+
+// Centralized API request handler.
+const request = async (endpoint, options = {}) => {
+  const sendRequest = () => {
     const token = getAccessToken();
 
-    response = await fetch(`${API_URL}${endpoint}`, {
+    return fetch(`${API_URL}${endpoint}`, {
       ...options,
       credentials: "include",
       headers: {
@@ -22,7 +64,25 @@ const request = async (endpoint, options = {}) => {
         ...options.headers,
       },
     });
-  } catch {
+  };
+
+  let response;
+
+  try {
+    response = await sendRequest();
+
+    // Refresh once if the access token is rejected.
+    if (
+      response.status === 401 &&
+      !endpoint.includes("/newAxcToken")
+    ) {
+      const refreshed = await refreshAccessToken();
+
+      if (refreshed) {
+        response = await sendRequest();
+      }
+    }
+  } catch (error) {
     throw new Error(
       "Could not connect to the ScazStore server. Check that the backend is running."
     );
@@ -40,6 +100,7 @@ const request = async (endpoint, options = {}) => {
 
   return data;
 };
+
 
 export const getProfile = () =>
   request("/users/profile");
@@ -76,3 +137,7 @@ export const updateReceiverDetails = (orderId, details) =>
     method: "PATCH",
     body: JSON.stringify(details),
   });
+
+export const initializeAuth = async () => {
+  return await refreshAccessToken();
+};

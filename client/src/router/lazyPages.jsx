@@ -6,6 +6,7 @@ export const NoticePage = lazy(() => import("../pages/NoticePage.jsx"));
 export const OffersPage = lazy(() => import("../pages/offers/OffersPage.jsx"));
 export const CategoryPage = lazy(() => import("../pages/category/CategoryPage.jsx"));
 export const ProfilePage = lazy(() => import("../pages/account/ProfilePage.jsx"));
+export const EditProfilePage = lazy(() => import("../pages/account/editProfilePage.jsx"));
 
 const authPages = () => import("../pages/auth/AuthPage.jsx");
 const informationPages = () => import("../pages/info/InfoPages.jsx");

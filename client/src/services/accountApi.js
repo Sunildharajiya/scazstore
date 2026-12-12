@@ -4,9 +4,7 @@ import {
   setAccessToken,
   clearAccessToken,
 } from "./authSession.js";
-
-const API_URL =
-process.env.VITE_API_BASE_URL
+import { API_BASE_URL } from "./apiConfig.js";
 
 
 let refreshPromise = null;
@@ -18,7 +16,7 @@ const refreshAccessToken = async () => {
     refreshPromise = (async () => {
       try {
         const response = await fetch(
-          `${API_URL}/users/newAxcToken`,
+          `${API_BASE_URL}/users/newAxcToken`,
           {
             method: "POST",
             credentials: "include",
@@ -51,7 +49,7 @@ const request = async (endpoint, options = {}) => {
   const sendRequest = () => {
     const token = getAccessToken();
 
-    return fetch(`${API_URL}${endpoint}`, {
+    return fetch(`${API_BASE_URL}${endpoint}`, {
       ...options,
       credentials: "include",
       headers: {

@@ -23,7 +23,7 @@ ScazStore is a responsive ecommerce demonstration frontend built with React, Vit
    VITE_API_BASE_URL=http://localhost:5000/api
    ```
 
-   Set this to the base URL of your backend API. The value is exposed to the browser, so never put secrets in `VITE_*` variables.
+   This is the local backend URL. The frontend defaults to `http://localhost:5000/api` in development and `https://scazstore.vercel.app/api` in production; set `VITE_API_BASE_URL` to override either default. The value is exposed to the browser, so never put secrets in `VITE_*` variables.
 
 3. Start the development server:
 

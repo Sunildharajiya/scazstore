@@ -12,3 +12,4 @@ productRouter.use("/", getProductsRouter);
 
 // Backward-compatible GET /api/product/products
 productRouter.use("/products", getProductsRouter);
+

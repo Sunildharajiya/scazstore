@@ -4,9 +4,7 @@ import {
   setAccessToken,
   clearAccessToken,
 } from "./authSession.js";
-
-const API_URL =
-  process.env.VITE_API_BASE_URL 
+import { API_BASE_URL } from "./apiConfig.js";
 
 // Reusable API request handler
 const request = async (endpoint, options = {}) => {
@@ -15,7 +13,7 @@ const request = async (endpoint, options = {}) => {
   try {
     const token = getAccessToken();
 
-    response = await fetch(`${API_URL}${endpoint}`, {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
       ...options,
       credentials: "include",
       headers: {

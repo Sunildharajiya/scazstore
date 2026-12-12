@@ -1,10 +1,8 @@
 
-const API_URL = (
-  process.env.VITE_API_BASE_URL
-).replace(/\/+$/, "");
+import { API_BASE_URL } from "./apiConfig.js";
 
 // Product endpoint
-const PRODUCT_ENDPOINT = `${API_URL}/product/products`;
+const PRODUCT_ENDPOINT = `${API_BASE_URL}/product/products`;
 
 // Browser debugging alert
 const showApiAlert = (title, details) => {
@@ -162,7 +160,7 @@ export const addProductToCart = async (
     throw new Error("A valid product ID is required.");
   }
 
-  const url = `${API_URL}/cart/items`;
+  const url = `${API_BASE_URL}/cart/items`;
 
   const response = await fetchApi(url, {
     method: "POST",

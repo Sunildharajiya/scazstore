@@ -1,5 +1,5 @@
 const API_BASE = (
-  process.env.VITE_API_BASE_URL || "http://localhost:5000/api"
+  process.env.VITE_API_BASE_URL
 ).replace(/\/+$/, "");
 const API_ORIGIN = new URL(API_BASE).origin;
 

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://vercel.sh",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.js"
+    }
+  ]
+}
+
+

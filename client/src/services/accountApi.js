@@ -4,14 +4,18 @@ import {
   setAccessToken,
   clearAccessToken,
 } from "./authSession.js";
+<<<<<<< HEAD
 import { API_BASE_URL } from "./apiConfig.js";
 
+=======
+
+const API_URL = "/api";
+>>>>>>> da49124 (master test on 1 Deployment)
 
 let refreshPromise = null;
 
 // Request a new access token using the HttpOnly refresh cookie.
 const refreshAccessToken = async () => {
-  // Prevent multiple simultaneous refresh requests.
   if (!refreshPromise) {
     refreshPromise = (async () => {
       try {
@@ -32,7 +36,7 @@ const refreshAccessToken = async () => {
 
         setAccessToken(data.token);
         return true;
-      } catch (error) {
+      } catch {
         clearAccessToken();
         return false;
       } finally {
@@ -69,7 +73,6 @@ const request = async (endpoint, options = {}) => {
   try {
     response = await sendRequest();
 
-    // Refresh once if the access token is rejected.
     if (
       response.status === 401 &&
       !endpoint.includes("/newAxcToken")
@@ -80,9 +83,9 @@ const request = async (endpoint, options = {}) => {
         response = await sendRequest();
       }
     }
-  } catch (error) {
+  } catch {
     throw new Error(
-      "Could not connect to the ScazStore server. Check that the backend is running."
+      "Could not connect to the ScazStore server."
     );
   }
 
@@ -98,7 +101,6 @@ const request = async (endpoint, options = {}) => {
 
   return data;
 };
-
 
 export const getProfile = () =>
   request("/users/profile");

@@ -4,7 +4,12 @@ import {
   setAccessToken,
   clearAccessToken,
 } from "./authSession.js";
+<<<<<<< HEAD
 import { API_BASE_URL } from "./apiConfig.js";
+=======
+
+const API_URL = "/api";
+>>>>>>> da49124 (master test on 1 Deployment)
 
 // Reusable API request handler
 const request = async (endpoint, options = {}) => {
@@ -28,7 +33,7 @@ const request = async (endpoint, options = {}) => {
     });
   } catch {
     throw new Error(
-      "Could not connect to the ScazStore server. Check that the backend is running."
+      "Could not connect to the ScazStore server."
     );
   }
 

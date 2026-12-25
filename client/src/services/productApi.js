@@ -1,5 +1,9 @@
 
+<<<<<<< HEAD
 import { API_BASE_URL } from "./apiConfig.js";
+=======
+const API_URL = "/api";
+>>>>>>> da49124 (master test on 1 Deployment)
 
 // Product endpoint
 const PRODUCT_ENDPOINT = `${API_BASE_URL}/product/products`;
@@ -22,7 +26,7 @@ const fetchApi = async (url, options = {}) => {
     );
 
     throw new Error(
-      "Could not connect to the ScazStore server. Check that the backend is running."
+      "Could not connect to the ScazStore server."
     );
   }
 };
@@ -63,7 +67,7 @@ const handleResponse = async (response) => {
   return data;
 };
 
-// Extract products from different response structures
+// Extract products
 const extractProducts = (data) => {
   if (Array.isArray(data)) return data;
 
@@ -102,11 +106,8 @@ const buildProductQuery = ({
   const params = new URLSearchParams();
 
   if (section) params.set("section", section);
-
   if (category) params.set("category", category);
-
   if (search) params.set("search", search);
-
   if (sort) params.set("sort", sort);
 
   if (page != null) {
@@ -134,14 +135,12 @@ const buildProductQuery = ({
 };
 
 // Fetch homepage products
-// Returns: Array of products
 export const getProducts = async (options = {}) => {
   const query = buildProductQuery(options);
 
   const url = `${PRODUCT_ENDPOINT}${query ? `?${query}` : ""}`;
 
   const response = await fetchApi(url);
-
   const data = await handleResponse(response);
 
   const products = extractProducts(data);
@@ -160,9 +159,13 @@ export const addProductToCart = async (
     throw new Error("A valid product ID is required.");
   }
 
+<<<<<<< HEAD
   const url = `${API_BASE_URL}/cart/items`;
 
   const response = await fetchApi(url, {
+=======
+  const response = await fetchApi(`${API_URL}/cart/items`, {
+>>>>>>> da49124 (master test on 1 Deployment)
     method: "POST",
     credentials: "include",
     headers: {
@@ -189,7 +192,6 @@ export const getCategoryProducts = async (options = {}) => {
   const url = `${PRODUCT_ENDPOINT}${query ? `?${query}` : ""}`;
 
   const response = await fetchApi(url);
-
   const data = await handleResponse(response);
 
   const nested =

@@ -1,4 +1,11 @@
+<<<<<<< HEAD
 import { API_BASE_URL } from "./apiConfig.js";
+=======
+const API_URL = (
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api"
+
+).replace(/\/+$/, "");
+>>>>>>> da49124 (master test on 1 Deployment)
 
 const request = async (path, options = {}) => {
   let response;

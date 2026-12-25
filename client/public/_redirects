@@ -1,0 +1,3 @@
+
+/api/*
+https://scazstore.vercel.app/api/:splat  200

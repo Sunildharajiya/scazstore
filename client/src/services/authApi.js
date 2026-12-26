@@ -4,12 +4,8 @@ import {
   setAccessToken,
   clearAccessToken,
 } from "./authSession.js";
-<<<<<<< HEAD
-import { API_BASE_URL } from "./apiConfig.js";
-=======
 
-const API_URL = "/api";
->>>>>>> da49124 (master test on 1 Deployment)
+import { API_BASE_URL } from "./config.api.js";
 
 // Reusable API request handler
 const request = async (endpoint, options = {}) => {
@@ -22,6 +18,7 @@ const request = async (endpoint, options = {}) => {
       ...options,
       credentials: "include",
       headers: {
+        Accept: "application/json",
         ...(options.body
           ? { "Content-Type": "application/json" }
           : {}),

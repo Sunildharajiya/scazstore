@@ -1,9 +1,5 @@
 
-<<<<<<< HEAD
-import { API_BASE_URL } from "./apiConfig.js";
-=======
-const API_URL = "/api";
->>>>>>> da49124 (master test on 1 Deployment)
+import { API_BASE_URL } from "./config.api.js";
 
 // Product endpoint
 const PRODUCT_ENDPOINT = `${API_BASE_URL}/product/products`;
@@ -159,13 +155,9 @@ export const addProductToCart = async (
     throw new Error("A valid product ID is required.");
   }
 
-<<<<<<< HEAD
   const url = `${API_BASE_URL}/cart/items`;
 
   const response = await fetchApi(url, {
-=======
-  const response = await fetchApi(`${API_URL}/cart/items`, {
->>>>>>> da49124 (master test on 1 Deployment)
     method: "POST",
     credentials: "include",
     headers: {

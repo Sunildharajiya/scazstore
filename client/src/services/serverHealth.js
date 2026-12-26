@@ -1,13 +1,9 @@
-<<<<<<< HEAD
-import { API_ORIGIN } from "./apiConfig.js";
-=======
 
-const API_URL = "/api";
->>>>>>> da49124 (master test on 1 Deployment)
+import { API_BASE_URL } from "./config.api.js";
 
 export const checkServerHealth = async () => {
   try {
-    const response = await fetch(`${API_URL}/h`, {
+    const response = await fetch(`${API_BASE_URL}/h`, {
       method: "GET",
       headers: {
         Accept: "text/plain, application/json",
